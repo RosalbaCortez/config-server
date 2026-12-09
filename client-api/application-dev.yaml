@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: management-store
+
+mockapi:
+  orders:
+    base-url: ${MOCKAPI_ORDERS_URL:https://6994a4eab081bc23e9c0f61e.mockapi.io/api/v1}
+    path: ${MOCKAPI_ORDERS_PATH:/pedidos}
