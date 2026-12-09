@@ -1,0 +1,47 @@
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # Ruta hacia el microservicio de productos
+            - id: products
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/products/**
+
+            # Ruta hacia el microservicio de clientes
+            - id: client-api
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/clients/**
+            - id: order-api
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/orders/**
+server:
+  port: 8080
+
+# Configuración de Actuator para verificar las rutas
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      access: read-only
+
+# Configuración de logs para diagnosticar las rutas
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.gateway.route: DEBUG
+    org.springframework.web.reactive: INFO
+
+azure:
+  tenant-id:c955193e-15e8-4045-9468-7541f09408ac
