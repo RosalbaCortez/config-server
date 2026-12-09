@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: product-api
+
+  profiles:
+    active: dev
+
+  config:
+    import: optional:configserver:http://configurationserver-b7faccfkfmh2caas.westus2-01.azurewebsites.net
+
+  cloud:
+    azure:
+      credential:
+        azure-cli-enabled: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  cloud:
+    azure:
+      keyvault:
+        secret:
+          property-sources:
+            - endpoint: https://tecylabkeyvault.vault.azure.net/
